@@ -91,6 +91,27 @@ To add a feed, write a `Source` subclass in `scalper/sources.py`, save a real re
 `tests/fixtures/`, and add a test. In the cloud environment, its host also has to be added to
 the network allowlist.
 
+## Run it on Railway
+
+The `scalper101` Railway project runs `python -m scalper run` as an always-on background
+service in the Singapore region, with no public URL. Railway builds it from this repository's
+`claude/confident-mayer-62tsq4` branch, so a push there redeploys the service.
+
+| variable | value |
+|---|---|
+| `OPENROUTER_API_KEY` | your key. Set it yourself in the Railway dashboard (service → Variables). |
+| `SCALPER_DB_PATH` | `/data/forward_test.sqlite`, on the persistent volume mounted at `/data` |
+| `OPENROUTER_MODEL`, `TRADING_MODE`, `BINANCE_DATA_URL` | `typesafe/jev-router`, `paper`, `https://data-api.binance.vision` |
+| `SCALPER_REPORT_EVERY_S` | `21600`: a full report is printed to the logs every 6 hours |
+
+Without a valid key, the service logs `LLM rejected the API key` and retries every 5 minutes
+instead of restarting over and over. Setting the variable redeploys it.
+
+To read results:
+- search the deploy logs for `REPORT`;
+- or run `railway ssh` in this repository, then `python -m scalper report --stdout` inside the
+  container. Reports are also saved under `/data/reports/`.
+
 ## Run it on a Raspberry Pi (or any always-on Linux box)
 
 A multi-day forward test needs a machine that stays up. A Pi works: the harness mostly waits on

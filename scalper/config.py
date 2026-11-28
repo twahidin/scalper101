@@ -23,8 +23,11 @@ def _env(name: str, default: str) -> str:
 
 @dataclass
 class Config:
-    db_path: str = "data/forward_test.sqlite"
-    log_path: str = "data/run.log"
+    # On Railway, SCALPER_DB_PATH points at the persistent volume (e.g. /data/forward_test.sqlite).
+    db_path: str = field(default_factory=lambda: _env("SCALPER_DB_PATH", "data/forward_test.sqlite"))
+    log_path: str = ""  # default: run.log next to the database
+    # Every N seconds the running service logs a full report (0 = off). Readable in Railway logs.
+    report_every_s: float = field(default_factory=lambda: float(_env("SCALPER_REPORT_EVERY_S", "21600")))
 
     # --- LLM (OpenRouter, OpenAI-compatible API) ---
     model: str = field(default_factory=lambda: _env("OPENROUTER_MODEL", "typesafe/jev-router"))
@@ -57,6 +60,10 @@ class Config:
     min_horizon_s: int = 30
     max_horizon_s: int = 900
     monitor_interval_s: float = 2.0
+
+    def __post_init__(self) -> None:
+        if not self.log_path:
+            self.log_path = os.path.join(os.path.dirname(self.db_path) or ".", "run.log")
 
     def validate(self) -> None:
         if self.trading_mode.lower() != "paper":

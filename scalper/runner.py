@@ -16,6 +16,7 @@ from .dedup import Deduper
 from .market import BinanceData
 from .markouts import compute_markouts, markout_window
 from .paper import Position, open_position
+from .report import write_report
 from .sources import NewsItem, Source
 from .store import Store
 
@@ -235,6 +236,40 @@ class Runner:
                     await self.market.load_symbols()
                     last_symbols = time.time()
 
+    async def report_loop(self) -> None:
+        """Log a full report periodically, so results are readable from the service logs."""
+        if self.cfg.report_every_s <= 0:
+            return
+        while not self.stop.is_set():
+            await self._sleep(self.cfg.report_every_s)
+            if self.stop.is_set():
+                break
+            try:
+                path = await asyncio.to_thread(write_report, self.cfg.db_path, None, self.cfg)
+                with open(path, encoding="utf-8") as fh:
+                    text = fh.read()
+                log.info("REPORT begin (%s)", path)
+                for line in text.splitlines():
+                    log.info("REPORT %s", line)
+                log.info("REPORT end")
+            except Exception:
+                log.exception("periodic report failed")
+
+    async def wait_for_llm(self) -> None:
+        """Block (instead of crash-looping) until the LLM accepts our credentials."""
+        probe = NewsItem("preflight", "0", time.time(), "", "【测试】系统启动自检，请判定为无关。")
+        while not self.stop.is_set():
+            c = await self.classifier.classify(probe)
+            if c.ok:
+                log.info("LLM preflight ok: %.1fs via %s", c.latency_s, c.model_served)
+                return
+            if c.error.startswith(("AuthenticationError", "PermissionDeniedError")):
+                log.error("LLM rejected the API key (%s). Set OPENROUTER_API_KEY; retrying in 5 minutes.", c.error[:120])
+                await self._sleep(300)
+            else:
+                log.warning("LLM preflight failed (%s); starting anyway, items will be retried as they arrive.", c.error[:120])
+                return
+
     # ---------- lifecycle ----------
     async def run(self, duration_s: float | None) -> None:
         self.cfg.validate()
@@ -253,9 +288,13 @@ class Runner:
             with contextlib.suppress(NotImplementedError):
                 loop.add_signal_handler(sig, self.stop.set)
 
+        await self.wait_for_llm()
+        if self.stop.is_set():
+            return
         tasks = [asyncio.create_task(self.poll_source(s)) for s in self.sources]
         workers = [asyncio.create_task(self.classify_worker()) for _ in range(self.cfg.llm_workers)]
-        tasks += [asyncio.create_task(self.markout_loop()), asyncio.create_task(self.housekeeping())]
+        tasks += [asyncio.create_task(self.markout_loop()), asyncio.create_task(self.housekeeping()),
+                  asyncio.create_task(self.report_loop())]
         if duration_s:
             loop.call_later(duration_s, self.stop.set)
 
