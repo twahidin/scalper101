@@ -91,6 +91,33 @@ To add a feed, write a `Source` subclass in `scalper/sources.py`, save a real re
 `tests/fixtures/`, and add a test. In the cloud environment, its host also has to be added to
 the network allowlist.
 
+## Run it on a Raspberry Pi (or any always-on Linux box)
+
+A multi-day forward test needs a machine that stays up. A Pi works: the harness mostly waits on
+the network and uses little CPU. You need Raspberry Pi OS bookworm (Python 3.11) or newer.
+
+```bash
+git clone -b claude/confident-mayer-62tsq4 https://github.com/twahidin/scalper101.git
+cd scalper101 && ./deploy/install_pi.sh
+```
+
+The first run creates `~/.config/scalper101/env` (private, mode 600) and stops. Put your
+OpenRouter key on its `OPENROUTER_API_KEY=` line, then run `./deploy/install_pi.sh` again. The
+second run:
+- installs the dependencies into `.venv`;
+- runs `python -m scalper check`;
+- installs a `scalper101` systemd service, which restarts after crashes and reboots.
+
+```bash
+journalctl -u scalper101 -f                 # live log
+.venv/bin/python -m scalper report          # report from data/forward_test.sqlite
+git pull && ./deploy/install_pi.sh          # update and restart
+```
+
+If the repository is private, `git clone` asks for your GitHub username and a personal access
+token. A fine-grained token with read-only Contents access to this repository is enough. You
+can also log in with `gh auth login` first.
+
 ## Constraints that affect viability
 
 - **Binance's trading API (`api.binance.com`) answers HTTP 451 from this cloud environment.**
