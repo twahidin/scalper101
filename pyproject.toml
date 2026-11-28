@@ -1,0 +1,9 @@
+[project]
+name = "scalper101"
+version = "0.1.0"
+description = "Forward test: China news -> LLM classifier -> paper trades on Binance prices"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

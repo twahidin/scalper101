@@ -1,0 +1,148 @@
+{
+ "result": {
+  "data": {
+   "feed": {
+    "list": [
+     {
+      "id": 5244174,
+      "zhibo_id": 152,
+      "type": 0,
+      "rich_text": "【特朗普官员计划在新一届国会就职前召开特别会议 加快推进总统项目】据报道，美国一个关键联邦审查委员会的主席将在12月31日召集特别会议，加急审批特朗普的多项建设规划。几天后，民主党就将掌控国会，并在该委员会获得席位。据发给委员会成员的一封周五邮件、以及媒体获悉的信息，白宫官员、国家首都规划委员会主席马克·保莱塔将于下月召开本次特别会议，同时安排委员会的特别闭门会议。邮件称，暂定议程后续发布。这次仓促召集的会议，将给特朗普政府机会，敲定审批东波托马克公园高尔夫球场重建项目、重漆艾森豪威尔行政办公楼等总统规划工程。特朗普称，这些项目是美化华盛顿的举措，应当推进。他多次批评提起诉讼阻拦项目的倡导团体，以及叫停高尔夫球场改造等部分工程的联邦法官。",
+      "multimedia": "",
+      "commentid": "live:finance-152-5244174:0",
+      "compere_id": 0,
+      "creator": "",
+      "mender": "",
+      "create_time": "2026-11-28 10:36:41",
+      "update_time": "2026-11-28 10:36:41",
+      "is_need_check": "0",
+      "check_time": "1970-01-01 08:00:01",
+      "check_status": "1",
+      "check_user": "",
+      "is_delete": 0,
+      "top_value": 0,
+      "is_focus": 0,
+      "source_content_id": "0",
+      "anchor_image_url": "",
+      "anchor": "",
+      "ext": "{\"stocks\":[{\"market\":\"sb\",\"symbol\":\"430471\",\"key\":\"豪威尔\"}],\"needPushWB\":false,\"needCMSLink\":true,\"needCalender\":false,\"terms\":[]}",
+      "old_live_cid": "0",
+      "tab": "",
+      "is_repeat": "0",
+      "tag": [
+       {
+        "id": "102",
+        "name": "国际"
+       }
+      ],
+      "like_nums": 0,
+      "comment_list": {
+       "list": [],
+       "total": 0,
+       "thread_show": 0,
+       "qreply": 0,
+       "qreply_show": 0,
+       "show": 0
+      },
+      "docurl": "",
+      "rich_text_nick_to_url": [],
+      "rich_text_nick_to_routeUri": [],
+      "compere_info": ""
+     },
+     {
+      "id": 5244170,
+      "zhibo_id": 152,
+      "type": 0,
+      "rich_text": "【机构：预估2027年存储器产值增速放缓】据TrendForce集邦咨询最新存储器产业研究，由于部分云端服务供应商（CSP）下修2027年存储器订单，预计NAND Flash产业在供给续增的情况下，将进入价格下行循环，全年产值因此较先前预估下调至约4193亿美元。DRAM市场尽管得以延续供不应求态势，但价格涨幅将逐季收敛，2027年产值预估下修至1.15万亿美元。",
+      "multimedia": "",
+      "commentid": "live:finance-152-5244170:0",
+      "compere_id": 0,
+      "creator": "",
+      "mender": "",
+      "create_time": "2026-11-28 10:34:28",
+      "update_time": "2026-11-28 10:34:28",
+      "is_need_check": "0",
+      "check_time": "1970-01-01 08:00:01",
+      "check_status": "1",
+      "check_user": "",
+      "is_delete": 0,
+      "top_value": 0,
+      "is_focus": 0,
+      "source_content_id": "0",
+      "anchor_image_url": "",
+      "anchor": "",
+      "ext": "{\"stocks\":[],\"needPushWB\":false,\"needCMSLink\":true,\"needCalender\":false,\"terms\":[],\"docurl\":\"https:\\/\\/finance.sina.com.cn\\/7x24\\/2026-11-28\\/doc-inkafyfp2790763.shtml\",\"docid\":\"nkafyfp2790763\"}",
+      "old_live_cid": "0",
+      "tab": "",
+      "is_repeat": "0",
+      "tag": [
+       {
+        "id": "8",
+        "name": "其他"
+       }
+      ],
+      "like_nums": 0,
+      "comment_list": {
+       "list": [],
+       "total": 0,
+       "thread_show": 0,
+       "qreply": 0,
+       "qreply_show": 0,
+       "show": 0
+      },
+      "docurl": "https://finance.sina.cn/7x24/2026-11-28/detail-inkafyfp2790763.d.html",
+      "rich_text_nick_to_url": [],
+      "rich_text_nick_to_routeUri": [],
+      "compere_info": ""
+     },
+     {
+      "id": 5244154,
+      "zhibo_id": 152,
+      "type": 0,
+      "rich_text": "【亚太数智赋能创新发展合作平台启动建设】11月28日，作为中国担任2026年亚太经合组织东道主的75项成果之一，亚太数智赋能创新发展合作平台在四川成都揭牌并启动建设。国家数据局相关负责人介绍，亚太数智赋能创新发展合作平台将聚焦数据基础设施、数据开发利用、产业数智化转型、数字文创等几大重点领域，促进经验交流、资源对接、场景合作和能力建设，助力弥合亚太地区数字鸿沟，为各经济体在APEC框架下促进创新和经济增长提供新的发展机遇和空间。（央视新闻）",
+      "multimedia": "",
+      "commentid": "live:finance-152-5244154:0",
+      "compere_id": 0,
+      "creator": "",
+      "mender": "",
+      "create_time": "2026-11-28 10:32:52",
+      "update_time": "2026-11-28 10:32:52",
+      "is_need_check": "0",
+      "check_time": "1970-01-01 08:00:01",
+      "check_status": "1",
+      "check_user": "",
+      "is_delete": 0,
+      "top_value": 0,
+      "is_focus": 0,
+      "source_content_id": "0",
+      "anchor_image_url": "",
+      "anchor": "",
+      "ext": "{\"stocks\":[{\"market\":\"fund\",\"symbol\":\"159949\",\"key\":\"\\u521b\\u65b0\",\"sym_party_status\":\"1\"}],\"needPushWB\":false,\"needCMSLink\":true,\"needCalender\":false,\"terms\":[],\"docurl\":\"https:\\/\\/finance.sina.com.cn\\/7x24\\/2026-11-28\\/doc-inkafyfi0720939.shtml\",\"docid\":\"nkafyfi0720939\"}",
+      "old_live_cid": "0",
+      "tab": "",
+      "is_repeat": "0",
+      "tag": [
+       {
+        "id": "8",
+        "name": "其他"
+       }
+      ],
+      "like_nums": 0,
+      "comment_list": {
+       "list": [],
+       "total": 0,
+       "thread_show": 0,
+       "qreply": 0,
+       "qreply_show": 0,
+       "show": 0
+      },
+      "docurl": "https://finance.sina.cn/7x24/2026-11-28/detail-inkafyfi0720939.d.html",
+      "rich_text_nick_to_url": [],
+      "rich_text_nick_to_routeUri": [],
+      "compere_info": ""
+     }
+    ]
+   }
+  }
+ }
+}

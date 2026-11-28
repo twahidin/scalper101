@@ -1,0 +1,43 @@
+{
+ "code": "000000",
+ "message": null,
+ "messageDetail": null,
+ "data": {
+  "catalogs": [
+   {
+    "catalogId": 48,
+    "parentCatalogId": null,
+    "icon": "https://public.bnbstatic.com/image/cms/content/body/202505/d3201bf0be35bb246b65a767221410e0.png",
+    "catalogName": "New Cryptocurrency Listing",
+    "description": null,
+    "catalogType": 1,
+    "total": 2304,
+    "articles": [
+     {
+      "id": 291030,
+      "code": "81280e617df24bf7a35ac5f109b1065a",
+      "title": "Binance Futures Will Launch Multiple USDⓈ-Margined TradFi Perpetual Contracts (2026-11-27)",
+      "type": 1,
+      "releaseDate": 1795673709831
+     },
+     {
+      "id": 290938,
+      "code": "bbad3eb0d13f4a90954a38797b9077de",
+      "title": "Binance Will Add 5 bStocks Tokenized Securities as Collateral Asset - 2026-11-25",
+      "type": 1,
+      "releaseDate": 1795577404814
+     },
+     {
+      "id": 290935,
+      "code": "94eb40096c2d44179a3e48fd4e5bf3d4",
+      "title": "Binance Exchange Adds New bStocks Trading Pairs on Binance Spot/Convert and Extends Zero Maker Fee Promotion - 2026-11-25",
+      "type": 1,
+      "releaseDate": 1795575608231
+     }
+    ],
+    "catalogs": []
+   }
+  ]
+ },
+ "success": true
+}

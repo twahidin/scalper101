@@ -1,0 +1,9 @@
+httpx>=0.27
+openai>=1.40
+feedparser>=6.0
+beautifulsoup4>=4.12
+lxml>=5.0
+pandas>=2.0
+numpy>=1.26
+pydantic>=2.0
+pytest>=8.0
