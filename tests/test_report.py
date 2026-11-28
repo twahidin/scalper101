@@ -51,6 +51,21 @@ def test_report_renders_all_sections(tmp_path):
     assert "## 5. Verdict" in (tmp_path / "r.md").read_text("utf-8")
 
 
+def test_first_reporter_ignores_startup_backlog(tmp_path):
+    db = tmp_path / "b.sqlite"
+    make_db(db, n_trades=2)  # two live stories, jin10 first on both
+    st = Store(str(db))
+    old = NewsItem("eastmoney", "old", 1_795_700_000.0, "", "【旧闻】启动时已在列表中")
+    copy = NewsItem("sina", "old", 1_795_700_000.0, "", "【旧闻】启动时已在列表中")
+    st.add_news(old, 1_795_800_000.0, backlog=True, dup_of=None)
+    st.add_news(copy, 1_795_800_000.1, backlog=True, dup_of=old.uid)
+    st.close()
+    feeds = build_report(str(db)).split("## 2.")[0]
+    row = {line.split("|")[1].strip(): line for line in feeds.splitlines() if line.startswith("| ")}
+    assert row["jin10"].split("|")[9].strip() == "2"
+    assert row["eastmoney"].split("|")[9].strip() == "0"
+
+
 def test_report_on_empty_db(tmp_path):
     db = tmp_path / "empty.sqlite"
     Store(str(db)).close()

@@ -70,8 +70,10 @@ def feeds_section(news: pd.DataFrame, health: pd.DataFrame) -> str:
     news["root"] = news["dup_of"].fillna(news["uid"])
     live = news[news["backlog"] == 0]
 
-    # First reporter per multi-source story
-    multi = news.groupby("root").filter(lambda g: g["source"].nunique() > 1)
+    # First reporter per multi-source story. Only stories whose first copy arrived live count:
+    # at startup every feed's backlog is fetched at once, so "first" there is just fetch order.
+    multi = news.groupby("root").filter(
+        lambda g: g["source"].nunique() > 1 and g.sort_values("fetched_at")["backlog"].iloc[0] == 0)
     first_counts, leads = {}, {}
     for _, g in multi.groupby("root"):
         g = g.sort_values("fetched_at")

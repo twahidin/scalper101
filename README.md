@@ -69,14 +69,17 @@ model's horizon runs out, clamped to 30–900s. Prices are checked every 2s.
 
 ## Sources
 
-| name | feed | notes |
+Lags below come from the first 30-minute run (Saturday 2026-11-28). The samples are small, so
+let the report's feeds table replace them as data accumulates.
+
+| name | feed | measured lag (feed timestamp → our fetch) |
 |---|---|---|
-| `jin10` | 金十数据 flash | macro + China, fastest general feed |
-| `wallstreetcn` | 华尔街见闻 live | through the `api-one-wscn.awtmt.com` host (the main host is unreachable from the cloud) |
-| `sina` | 新浪财经 7x24 | |
-| `eastmoney` | 东方财富 7x24 | |
-| `foresight` | Foresight News | crypto; the payload is zlib + base64 |
-| `odaily` | Odaily 星球日报 RSS | crypto |
+| `wallstreetcn` | 华尔街见闻 live, through the `api-one-wscn.awtmt.com` host (the main host is unreachable from the cloud) | ~4s |
+| `sina` | 新浪财经 7x24 | ~8s; first on most shared stories |
+| `odaily` | Odaily 星球日报 RSS (crypto) | ~8s |
+| `foresight` | Foresight News (crypto; the payload is zlib + base64) | ~2s (1 item) |
+| `jin10` | 金十数据 flash | **~61s, consistently**: the free feed looks delayed; real-time is a paid tier |
+| `eastmoney` | 东方财富 7x24 | ~180s |
 | `binance_listing` / `binance_delisting` | Binance announcements | new tokens usually aren't tradable on Binance spot yet |
 | `tg_wublockchainenglish` | Wu Blockchain (Telegram web preview) | |
 
